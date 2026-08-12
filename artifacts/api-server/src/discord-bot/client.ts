@@ -23,6 +23,8 @@ const client = new Client({
   ],
 });
 
+let messageQueue = Promise.resolve();
+
 function formatReply(
   result: Awaited<ReturnType<typeof translateMessage>>,
 ): string | null {
@@ -90,7 +92,7 @@ export async function startDiscordBot(): Promise<void> {
   });
 
   client.on(Events.MessageCreate, (message) => {
-    void handleMessage(message);
+    messageQueue = messageQueue.then(() => handleMessage(message));
   });
 
   await client.login(discordBotToken);

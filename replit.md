@@ -11,7 +11,6 @@ This Node.js Discord bot translates Arabic messages into German and corrects Ger
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
 - Required secret: `DISCORD_BOT_TOKEN` — Discord bot token
-- Required secret: `OPENAI_API_KEY` — used for language detection, correction, and translation
 
 ## Stack
 
@@ -25,14 +24,15 @@ This Node.js Discord bot translates Arabic messages into German and corrects Ger
 ## Where things live
 
 - `artifacts/api-server/src/discord-bot/client.ts` — Discord.js client, intents, message filtering, and replies
-- `artifacts/api-server/src/discord-bot/translation.ts` — OpenAI translation and German correction contract
+- `artifacts/api-server/src/discord-bot/translation.ts` — keyless translation and local German correction rules
 - `artifacts/api-server/src/index.ts` — API server and Discord bot lifecycle
 
 ## Architecture decisions
 
 - The Discord bot runs alongside the existing API server so the managed service stays observable through its health endpoint.
-- The bot uses the Message Content Intent and ignores bot-authored messages before calling the language model.
-- The language model returns strict JSON so Arabic, German, and ignored messages have deterministic handling.
+- The bot uses the Message Content Intent and ignores bot-authored messages before processing them.
+- Translations use the keyless Google Translate-compatible endpoint through `@vitalets/google-translate-api`.
+- German correction is intentionally local and conservative, covering punctuation, capitalization, spacing, and common mistakes.
 
 ## Product
 
