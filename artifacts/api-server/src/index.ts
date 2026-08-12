@@ -1,4 +1,8 @@
 import app from "./app";
+import {
+  startDiscordBot,
+  stopDiscordBot,
+} from "./discord-bot/client";
 import { logger } from "./lib/logger";
 
 const rawPort = process.env["PORT"];
@@ -22,4 +26,22 @@ app.listen(port, (err) => {
   }
 
   logger.info({ port }, "Server listening");
+});
+
+void startDiscordBot().catch((err: unknown) => {
+  logger.error({ err }, "Discord bot failed to start");
+  process.exit(1);
+});
+
+const shutdown = async (signal: string) => {
+  logger.info({ signal }, "Shutting down Discord bot");
+  await stopDiscordBot();
+  process.exit(0);
+};
+
+process.once("SIGINT", () => {
+  void shutdown("SIGINT");
+});
+process.once("SIGTERM", () => {
+  void shutdown("SIGTERM");
 });

@@ -1,6 +1,6 @@
-# [Project name]
+# Arabic–German Discord Assistant
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+This Node.js Discord bot translates Arabic messages into German and corrects German messages before replying with an Arabic translation.
 
 ## Run & Operate
 
@@ -10,6 +10,8 @@ _Replace the heading above with the project's name, and this line with one sente
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
+- Required secret: `DISCORD_BOT_TOKEN` — Discord bot token
+- Required secret: `OPENAI_API_KEY` — used for language detection, correction, and translation
 
 ## Stack
 
@@ -22,15 +24,21 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/api-server/src/discord-bot/client.ts` — Discord.js client, intents, message filtering, and replies
+- `artifacts/api-server/src/discord-bot/translation.ts` — OpenAI translation and German correction contract
+- `artifacts/api-server/src/index.ts` — API server and Discord bot lifecycle
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The Discord bot runs alongside the existing API server so the managed service stays observable through its health endpoint.
+- The bot uses the Message Content Intent and ignores bot-authored messages before calling the language model.
+- The language model returns strict JSON so Arabic, German, and ignored messages have deterministic handling.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Arabic messages remain visible as posted and receive a German translation reply.
+- German messages receive a corrected German version and an Arabic translation.
+- Messages in other languages, mixed-language messages, and bot messages are ignored.
 
 ## User preferences
 
