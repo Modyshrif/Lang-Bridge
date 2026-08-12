@@ -25,6 +25,7 @@ This Node.js Discord bot translates Arabic messages into German and corrects Ger
 
 - `artifacts/api-server/src/discord-bot/client.ts` — Discord.js client, intents, message filtering, and replies
 - `artifacts/api-server/src/discord-bot/translation.ts` — keyless translation and local German correction rules
+- `artifacts/api-server/src/lib/keep-alive.ts` — five-minute loop that pings the local health endpoint
 - `artifacts/api-server/src/index.ts` — API server and Discord bot lifecycle
 
 ## Architecture decisions
@@ -33,6 +34,7 @@ This Node.js Discord bot translates Arabic messages into German and corrects Ger
 - The bot uses the Message Content Intent and ignores bot-authored messages before processing them.
 - Translations use the keyless Google Translate-compatible endpoint through `@vitalets/google-translate-api`.
 - German correction is intentionally local and conservative, covering punctuation, capitalization, spacing, and common mistakes.
+- The Express health endpoint is pinged locally every five minutes; true Replit 24/7 uptime requires an always-on deployment type.
 
 ## Product
 
@@ -46,7 +48,7 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- The keep-alive loop is not a substitute for Reserved VM hosting when the bot must be continuously online.
 
 ## Pointers
 

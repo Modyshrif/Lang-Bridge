@@ -4,6 +4,7 @@ import {
   stopDiscordBot,
 } from "./discord-bot/client";
 import { logger } from "./lib/logger";
+import { startKeepAlive, stopKeepAlive } from "./lib/keep-alive";
 
 const rawPort = process.env["PORT"];
 
@@ -19,7 +20,7 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-app.listen(port, (err) => {
+const server = app.listen(port, (err) => {
   if (err) {
     logger.error({ err }, "Error listening on port");
     process.exit(1);
@@ -27,6 +28,7 @@ app.listen(port, (err) => {
 
   logger.info({ port }, "Server listening");
 });
+const keepAliveTimer = startKeepAlive(port);
 
 void startDiscordBot().catch((err: unknown) => {
   logger.error({ err }, "Discord bot failed to start");
@@ -35,7 +37,9 @@ void startDiscordBot().catch((err: unknown) => {
 
 const shutdown = async (signal: string) => {
   logger.info({ signal }, "Shutting down Discord bot");
+  stopKeepAlive(keepAliveTimer);
   await stopDiscordBot();
+  server.close();
   process.exit(0);
 };
 
