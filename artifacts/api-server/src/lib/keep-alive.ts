@@ -1,7 +1,7 @@
 import http from "node:http";
 import { logger } from "./logger";
 
-const KEEP_ALIVE_INTERVAL_MS = 5 * 60 * 1000;
+const KEEP_ALIVE_INTERVAL_MS = 2 * 60 * 1000;
 const KEEP_ALIVE_PATH = "/api/healthz";
 
 export function startKeepAlive(port: number): NodeJS.Timeout {

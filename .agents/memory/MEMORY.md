@@ -1,0 +1,1 @@
+- [Hosting uptime](hosting-uptime.md) — Discord gateway reliability requires always-on hosting; self-pings cannot guarantee free-tier uptime.
