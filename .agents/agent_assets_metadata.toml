@@ -1,0 +1,9 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "dzhGIZ6T4V-jjE5BoEN8C"
+uri = "file://exports/arabic-german-discord-bot.zip"
+type = "unspecified"
+title = "Arabic–German Discord Bot Project"
+description = "Downloadable project archive with source code, deployment configs for Render and Railway, package manifests, lockfile, hosting guide, and environment-variable template. Dependencies, build output, caches, Git metadata, and secrets are excluded."
